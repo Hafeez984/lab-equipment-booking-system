@@ -1,0 +1,69 @@
+{
+    "users": [
+        {
+            "id": "1001",
+            "name": "Alice Student",
+            "role": "student"
+        },
+        {
+            "id": "1002",
+            "name": "Bob Student",
+            "role": "student"
+        },
+        {
+            "id": "2001",
+            "name": "Dr. Sarah Staff",
+            "role": "staff"
+        },
+        {
+            "id": "2002",
+            "name": "Prof. Mike Staff",
+            "role": "staff"
+        }
+    ],
+    "equipment": [
+        {
+            "id": "eq1",
+            "name": "Digital Microscope 400x",
+            "category": "Microscopy",
+            "status": "Available",
+            "image": "microscope"
+        },
+        {
+            "id": "eq2",
+            "name": "High-Speed Centrifuge",
+            "category": "Centrifuges",
+            "status": "Available",
+            "image": "fan"
+        },
+        {
+            "id": "eq3",
+            "name": "Spectrophotometer UV-Vis",
+            "category": "Spectroscopy",
+            "status": "Maintenance",
+            "image": "rainbow"
+        },
+        {
+            "id": "eq4",
+            "name": "Precision Balance (0.001g)",
+            "category": "General",
+            "status": "Available",
+            "image": "scale-balanced"
+        },
+        {
+            "id": "eq5",
+            "name": "PCR Thermal Cycler",
+            "category": "Molecular",
+            "status": "Available",
+            "image": "dna"
+        },
+        {
+            "id": "eq6",
+            "name": "Fume Hood Station A",
+            "category": "Safety",
+            "status": "Booked",
+            "image": "wind"
+        }
+    ],
+    "bookings": []
+}

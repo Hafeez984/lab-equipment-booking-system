@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIUI Lab Portal Presentation</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #006633;
+            /* IIUI Green mostly, or stick to App Blue if requested, but IIUI is Green/Blue */
+            --secondary: #0d6efd;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #222;
+            color: #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 1200px;
+            aspect-ratio: 16/9;
+            background: white;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease-in-out;
+            padding: 60px 80px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Slide Header */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .slide-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .iiui-logo {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Content */
+        .slide-content {
+            flex-grow: 1;
+            font-size: 1.5rem;
+            line-height: 1.6;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--secondary);
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        /* Title Slide Special */
+        .slide-intro {
+            text-align: center;
+            justify-content: center;
+            background: linear-gradient(135deg, white 0%, #f0f8ff 100%);
+        }
+
+        .slide-intro .main-title {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .slide-intro .subtitle {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 60px;
+        }
+
+        .presenters-box {
+            border: 2px dashed #ccc;
+            padding: 30px;
+            width: 60%;
+            margin: 0 auto;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .presenters-placeholder {
+            color: #999;
+            font-style: italic;
+            font-size: 1.5rem;
+        }
+
+        /* Controls */
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            opacity: 0.5;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 1;
+        }
+
+        /* Diagrams */
+        .flowchart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .flow-step {
+            background: var(--secondary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 18%;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: "\f061";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        .bg-success {
+            background-color: #198754;
+            color: white;
+        }
+
+        .bg-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        @media print {
+            body {
+                overflow: visible;
+                height: auto;
+                display: block;
+                background: white;
+            }
+
+            .slide-container {
+                box-shadow: none;
+                max-width: 100%;
+                width: 100%;
+                aspect-ratio: auto;
+            }
+
+            .controls,
+            .btn {
+                display: none !important;
+            }
+
+            .slide {
+                position: relative;
+                opacity: 1 !important;
+                visibility: visible !important;
+                height: 100vh;
+                page-break-after: always;
+                border: none;
+            }
+
+            /* Hide the Live Demo button for print */
+            #slide-6 a {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="slide-container">
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+            <button class="btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Slide 1: Title & Names -->
+        <div class="slide slide-intro active" id="slide-1">
+            <i class="fas fa-university fa-5x" style="color: var(--primary); margin-bottom: 20px;"></i>
+            <h1 class="main-title">Lab Equipment Portal</h1>
+            <h2 class="subtitle">International Islamic University Islamabad</h2>
+
+            <!-- User requested "1 slide chorh do name k liye", making this editable or clear placeholder -->
+            <div class="presenters-box" contenteditable="true">
+                <p class="presenters-placeholder">[ CLICK HERE TO TYPE NAMES ]</p>
+                <p><strong>Presented By:</strong></p>
+                <p>__________________________</p>
+                <p>__________________________</p>
+            </div>
+            <p class="mt-4 text-muted small">Department of Computer Science</p>
+        </div>
+
+        <!-- Slide 2: Problem -->
+        <div class="slide" id="slide-2">
+            <div class="slide-header">
+                <h2 class="slide-title">The Problem</h2>
+                <i class="fas fa-university iiui-logo"></i>
+            </div>
+            <div class="slide-content" style="display: flex; gap: 40px;">
+                <div style="flex: 1;">
+                    <ul>
+                        <li><strong>Manual Tracking:</strong> Paper-based records are slow and error-prone.</li>
+                        <li><strong>Double Bookings:</strong> No way to know if an item is already taken.</li>
+                        <li><strong>Wasted Time:</strong> Students must physically visit the lab to check availability.
+                        </li>
+                        <li><strong>No Statistics:</strong> Difficult for staff to track equipment usage history.</li>
+                    </ul>
+                </div>
+                <div
+                    style="flex: 1; display: flex; align-items: center; justify-content: center; background: #f8f9fa; border-radius: 10px;">
+                    <i class="fas fa-clipboard-list fa-10x text-muted" style="opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Solution -->
+        <div class="slide" id="slide-3">
+            <div class="slide-header">
+                <h2 class="slide-title">Our Solution</h2>
+                <i class="fas fa-university iiui-logo"></i>
+            </div>
+            <div class="slide-content">
+                <ul>
+                    <li><strong>Digitization:</strong> A centralized online web portal.</li>
+                    <li><strong>Real-Time Status:</strong> Instantly see <span
+                            class="status-badge bg-success">Available</span> or <span
+                            class="status-badge bg-danger">Booked</span>.</li>
+                    <li><strong>Remote Access:</strong> Book from anywhere, 24/7.</li>
+                    <li><strong>Smart Limits:</strong> Auto-lock equipment after 5 active bookings.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 4: Workflow (The Chart) -->
+        <div class="slide" id="slide-4">
+            <div class="slide-header">
+                <h2 class="slide-title">System Workflow</h2>
+                <i class="fas fa-university iiui-logo"></i>
+            </div>
+            <div class="slide-content">
+                <p>A seamless process for Students and Faculty.</p>
+
+                <div class="flowchart">
+                    <div class="flow-step" style="background: #0d6efd;">Student Login</div>
+                    <div class="flow-step" style="background: #6610f2;">Browse & Request</div>
+                    <div class="flow-step" style="background: #fd7e14;">Limit Check</div>
+                    <div class="flow-step" style="background: #198754;">Staff Approval</div>
+                    <div class="flow-step" style="background: #0dcaf0; color: #000;">Return Item</div>
+                </div>
+
+                <div
+                    style="margin-top: 60px; font-size: 1.2rem; background: #e9ecef; padding: 20px; border-left: 5px solid var(--secondary);">
+                    If a student tries to book an item with <strong>5 active requests</strong>, the system automatically
+                    <strong>Rejects</strong> the request.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Tech Stack -->
+        <div class="slide" id="slide-5">
+            <div class="slide-header">
+                <h2 class="slide-title">Technology Stack</h2>
+                <i class="fas fa-university iiui-logo"></i>
+            </div>
+            <div class="slide-content">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div style="background: #fff3cd; padding: 30px; border-radius: 10px; border: 1px solid #ffecb5;">
+                        <h3 style="margin-top:0"><i class="fab fa-html5 text-danger"></i> Frontend</h3>
+                        <p>HTML5, CSS3, Bootstrap 5</p>
+                    </div>
+                    <div style="background: #d1e7dd; padding: 30px; border-radius: 10px; border: 1px solid #badbcc;">
+                        <h3 style="margin-top:0"><i class="fab fa-js text-warning"></i> Logic</h3>
+                        <p>Vanilla JavaScript (ES6+)</p>
+                    </div>
+                    <div style="background: #cfe2ff; padding: 30px; border-radius: 10px; border: 1px solid #b6d4fe;">
+                        <h3 style="margin-top:0"><i class="fas fa-database text-primary"></i> Database</h3>
+                        <p>Browser LocalStorage (Offline)</p>
+                    </div>
+                    <div style="background: #e2e3e5; padding: 30px; border-radius: 10px; border: 1px solid #d3d6d8;">
+                        <h3 style="margin-top:0"><i class="fas fa-laptop-code"></i> Tools</h3>
+                        <p>Visual Studio Code, Chrome DevTools</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Demo -->
+        <div class="slide" id="slide-6">
+            <div
+                style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                <h1 style="font-size: 5rem; font-family: 'Cinzel'; color: var(--primary);">Live Demo</h1>
+                <p style="font-size: 2rem; color: #666;">Switching to Application...</p>
+                <a href="index.html" target="_blank" class="btn"
+                    style="background: var(--secondary); opacity: 1; margin-top: 30px; padding: 15px 40px; font-size: 1.5rem; text-decoration: none;">Opener
+                    Portal Window</a>
+            </div>
+        </div>
+
+        <!-- Slide 7: Conclusion -->
+        <div class="slide" id="slide-7">
+            <div
+                style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                <h1 style="font-size: 4rem; font-family: 'Cinzel'; margin-bottom: 20px;">Thank You</h1>
+                <p style="font-size: 2rem;">International Islamic University Islamabad</p>
+                <div style="margin-top: 50px;">
+                    <p style="font-size: 1.5rem; color: #666;">Any Questions?</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 7;
+
+        function showSlide(n) {
+            // Remove active class from all
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+
+            // Handle bounds
+            if (n > totalSlides) currentSlide = 1;
+            if (n < 1) currentSlide = totalSlides;
+
+            // Add active class to current
+            document.getElementById('slide-' + currentSlide).classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+
+</html>
